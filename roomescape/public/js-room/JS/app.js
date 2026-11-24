@@ -11,25 +11,25 @@
 /* =====================================================================
  * ★ 미션 1을 풀면 나타나는 사진을 여기서 직접 지정하세요 ★
  *  - src    : 사진 파일 경로(index.html 기준) 또는 https:// 주소
- *             예) "./assets/club1.jpg"  /  "https://example.com/photo.jpg"
+ *             예) "assets/club1.jpg"  /  "https://example.com/photo.jpg"
  *  - caption: 사진 아래에 보일 설명
  *  - emoji  : 사진 파일을 못 찾을 때 대신 보일 아이콘
  *  개수는 1~8개까지 자유롭게 바꿀 수 있습니다. (미션 1 문제·정답도 자동으로 맞춰집니다)
  * ===================================================================== */
 const PHOTOS = [
-  { src: "image1.png", caption: "단체 사진", emoji: "🎉" },
-  { src: "image2.png", caption: "JS 스터디", emoji: "💻" },
-  { src: "image3.png", caption: "동아리 MT", emoji: "🍺" },
-  { src: "image4.png", caption: "멘토멘티", emoji: "📚" }
+  { src: "assets/image1.png", caption: "단체 사진", emoji: "🎉" },
+  { src: "assets/image2.png", caption: "JS 스터디", emoji: "💻" },
+  { src: "assets/image3.png", caption: "동아리 MT", emoji: "🍺" },
+  { src: "assets/image4.png", caption: "멘토멘티", emoji: "📚" }
 ];
 
 /* =====================================================================
  * ★ 배경음악 파일 ★
- *  - 사용할 음악 파일의 경로를 아래 BGM_SRC에 적으세요.   예) const BGM_SRC = "./bgm.mp3";
+ *  - 사용할 음악 파일의 경로를 아래 BGM_SRC에 적으세요.   예) const BGM_SRC = "./assets/bgm.mp3";  (index.html 기준 경로)
  *  - 비워 두면("") 음악이 재생되지 않습니다.
  *  - 웹페이지에서는 ⋮ 메뉴 → 배경음악 설정에서 켜기/끄기와 볼륨만 조절할 수 있습니다.
  * ===================================================================== */
-const BGM_SRC = "./js_room_BGM.mp3";
+const BGM_SRC = "./assets/js_room_BGM.mp3";
 
 /* =====================================================================
  * ★ 메인 화면 연동 ★
@@ -44,68 +44,109 @@ function goToMainScreen() {
 
 /* ---------- 칠판: 미션 순서와 상관없이 섞여 있는 메모 ---------- */
 const BOARD_NOTES = [
-  { title: "🔀 인자의 순서", text: "function 이름(a, b, c) 로 만들었다면\n이름(1, 2, 3)  →  a=1, b=2, c=3\n넣은 순서대로 짝지어진다!\n순서가 바뀌면 값도 엉뚱한 자리로 들어간다" },
-  { title: "↩️ return", text: "function 이름(재료) { …; return 결과; }\nreturn 이 없으면 돌려받는 값은 undefined\n화면에 글자 'undefined' 가 보이면\n→ return 을 확인!" },
-  { title: "🔧 함수 부르기", text: "함수 이름(재료1, 재료2)\n괄호 안에 재료(인자)를 빠뜨리면\n그 재료는 undefined (값 없음)\n재료가 없으면 함수는 제대로 일할 수 없다" },
-  { title: "🔤 이름은 똑같이", text: "만든 이름과 부르는 이름이 다르면\n→ ReferenceError: … is not defined\n철자 하나만 달라도 다른 이름!\n함수 안에서는 괄호에 적은 이름만 쓸 수 있다" },
-  { title: "( ) 괄호의 힘", text: "이름(재료)  →  함수를 '실행'한다\n이름만 쓰면  →  함수 '자체'를 말하는 것\n(실행되지 않는다!)\n표 한 줄 = tr,  한 칸 = td" },
-  { title: "📦 매개변수 vs 인자", text: "매개변수 = 만들 때 괄호 안의 이름 (빈 상자)\n인자 = 부를 때 넣는 실제 값 (담는 물건)\nfunction 두배(n) { … }   두배(5)\nn 은 매개변수, 5 는 인자" }
+  { title: "⚖️ === 는 깐깐해", text: "=== 는 값과 '자료형'까지 같아야 true\ntrue === 'true'  →  false  (불리언 vs 문자열)\n1 === '1'  →  false\n따옴표가 붙으면 그건 문자열이다!" },
+  { title: "🎯 하나 vs 전부", text: "querySelector('.a')  →  첫 번째 하나만\nquerySelectorAll('.a')  →  전부 (NodeList)\n하나만 가져오면 .length 는 undefined\n반복하려면 All 이 필요하다" },
+  { title: "🖱 이벤트 이름", text: "요소.addEventListener('click', 함수)\n이벤트 이름 앞에 on 을 붙이지 않는다!\n'onclick' ✘   'click' ✔\n함수() 처럼 괄호를 붙이면 바로 실행돼 버림" },
+  { title: "`백틱` 의 마법", text: "'${이름}'  →  그냥 글자 ${이름}\n`${이름}`  →  변수 값이 쏙!\n${ } 는 백틱(`) 안에서만 동작한다\n(키보드 숫자 1 왼쪽 키)" },
+  { title: "🔁 in 과 of", text: "for (const x in 배열)  →  x = '0', '1', '2' (번호)\nfor (const x of 배열)  →  x = 실제 값\n배열 안의 물건을 꺼낼 땐 of!\nundefined 가 찍히면 반복문을 확인" },
+  { title: "🔒 var vs let", text: "var 는 반복문 전체가 i 하나를 같이 씀\nlet 은 반복할 때마다 새 i 를 만든다\n나중에 실행되는 함수(setTimeout) 안에서\nvar i 는 이미 끝난 값!" },
+  { title: "#️⃣ 아이디로 찾기", text: "getElementById('box')  ← # 없이!\nquerySelector('#box')  ← # 붙여서\n못 찾으면 결과는 null\n→ Cannot set properties of null" },
+  { title: "➡️ 화살표 함수", text: "x => x * 2        자동으로 return ✔\nx => { x * 2 }   중괄호면 return 필수!\nreturn 이 없으면 결과는 undefined\nmap 결과가 비어 보이면 의심!" }
 ];
 
 /* ---------- 책장: 힌트 책 4권 + 관련 없는 책 3권 (순서는 섞여 있음) ---------- */
 const BOOKS = [
   {
-    title: "순서가 곧 짝꿍", color: "#2f6fa5",
+    title: "DOM 탐험 지도", color: "#2f6fa5",
     text:
-      "함수를 부를 때 넣는 값은 함수가 재료를 받는 순서대로 짝지어집니다.\n  function intro(name, age) { return name + '은 ' + age + '살'; }\n  intro('하늘', 20);   // '하늘은 20살'\n  intro(20, '하늘');   // '20은 하늘살'  ← 순서가 바뀜!\n\n첫 번째 값은 첫 번째 매개변수에, 두 번째 값은 두 번째 매개변수에 들어갑니다. 이름표가 붙어 있는 게 아니라 '자리'로 짝을 맞추기 때문이에요.\n\n결과가 이상하게 나왔다면, 함수를 만든 곳의 괄호 안 순서와 부르는 곳의 괄호 안 순서가 같은지 비교해 보세요. 고치는 방법은 두 가지입니다. 부를 때 순서를 바꾸거나, 함수를 만들 때 매개변수 순서를 바꾸면 됩니다."
+      "DOM은 웹페이지를 자바스크립트가 다룰 수 있게 만든 '요소 나무'입니다. 원하는 요소를 먼저 찾아야 글자나 사진을 바꿀 수 있어요.\n\n" +
+      "  document.querySelector('.photo')      // 조건에 맞는 첫 번째 요소 하나\n" +
+      "  document.querySelectorAll('.photo')   // 맞는 요소 전부 (NodeList)\n" +
+      "  document.getElementById('title')      // id로 찾기 — # 을 붙이지 않음!\n\n" +
+      "querySelector는 요소 하나를 돌려주기 때문에 .length 가 없습니다(undefined). 여러 개를 반복하려면 querySelectorAll을 써야 하고, 결과는 images[0], images[1] 처럼 0번부터 꺼냅니다.\n\n" +
+      "getElementById('#title') 처럼 # 을 붙이면 'id가 #title인 요소'를 찾게 되어 결과가 null 입니다. null에 .textContent 를 넣으려 하면\n  TypeError: Cannot set properties of null\n오류가 납니다. 이 오류가 보이면 요소를 찾는 줄부터 확인하세요."
   },
   { title: "CSS 레이아웃 사전", color: "#3b6ea5", text:
       "웹페이지의 모양을 꾸미는 언어가 CSS입니다. 글자 크기와 색, 여백, 배경처럼 눈에 보이는 것을 다룹니다.\n\n화면을 배치할 때는 flex와 grid를 많이 씁니다. flex는 가로 또는 세로로 한 줄로 늘어놓을 때, grid는 바둑판처럼 행과 열로 나눌 때 편합니다. display: flex; 한 줄만 적으면 자식 요소들이 나란히 서고, justify-content로 간격을, align-items로 세로 정렬을 정합니다.\n\n반응형 디자인은 화면 크기에 따라 모양이 바뀌게 하는 기법입니다. @media (max-width: 600px) { … } 처럼 조건을 걸어 모바일에서만 다른 규칙을 적용할 수 있습니다.\n\n마지막 장에서는 색 대비와 글자 크기를 정해 읽기 편한 페이지를 만드는 요령을 소개합니다." },
   {
-    title: "함수 사용 설명서", color: "#6b3ba5",
+    title: "JS의 별난 습관", color: "#6b3ba5",
     text:
-      "함수는 '재료를 넣으면 결과를 내놓는 기계'입니다. 만들 때 괄호 안에 적는 이름을 매개변수, 부를 때 넣는 실제 값을 인자라고 해요.\n  function double(n) { return n * 2; }\n  const a = double(5);   // a는 10\n\n함수를 부를 때 재료를 빠뜨리면 어떻게 될까요? double() 처럼 부르면 n은 undefined(값 없음)가 됩니다. 재료가 두 개 이상이면 쉼표로 구분해서 모두 넣어야 해요.\n  function add(a, b) { return a + b; }\n  add(1);      // b가 없어서 결과가 NaN\n  add(1, 2);   // 3\n\n웹페이지의 사진 자리 목록에서 첫 번째는 images[0], 두 번째는 images[1] 처럼 번호(0부터!)로 꺼냅니다. 사진 주소는 사진 자리.src = '주소' 로 연결합니다."
+      "자바스크립트에는 처음 배우는 사람을 당황하게 하는 습관이 몇 가지 있습니다.\n\n" +
+      "① var 와 let\n" +
+      "  for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);  // 3, 3, 3\n" +
+      "  for (let i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);  // 0, 1, 2\n" +
+      "var 로 만든 i는 반복문 전체에서 하나뿐이라, 나중에 실행되는 함수가 i를 볼 때는 이미 반복이 끝난 마지막 값입니다. let 은 반복할 때마다 새 i를 만들어 그 순간의 값을 기억합니다. 그래서 images[i] 가 undefined 가 되는 일이 생기죠.\n\n" +
+      "② 따옴표와 백틱\n" +
+      "  const name = 'JS';\n" +
+      "  '${name} Club'   // 화면에 ${name} Club 이 그대로 찍힘\n" +
+      "  `${name} Club`   // JS Club\n" +
+      "${ } 안에 변수를 넣는 '템플릿 문자열'은 백틱(`)으로 감쌀 때만 동작합니다."
   },
   { title: "개발자의 커피 레시피", color: "#7a5a3b", text:
       "개발자의 하루는 커피 한 잔으로 시작합니다. 이 책은 원두의 종류부터 이야기합니다. 아라비카는 산미와 향이 좋고, 로부스타는 쓴맛이 강하고 카페인이 많습니다.\n\n코딩 중에는 50분 집중하고 10분 쉬는 방식이 인기입니다. 쉬는 시간에는 화면에서 눈을 떼고 물을 마시거나 가볍게 스트레칭을 해 보세요. 오래 앉아 있으면 어깨와 허리가 먼저 항의합니다.\n\n밤샘 작업은 다음 날의 집중력을 크게 떨어뜨립니다. 잠을 충분히 잔 다음 날 어제 막혔던 문제가 의외로 쉽게 풀렸다는 개발자들의 경험담이 마지막 장에 실려 있습니다." },
   {
-    title: "괄호와 이름표", color: "#a5483b",
+    title: "이벤트 사용 설명서", color: "#a5483b",
     text:
-      "함수 이름 뒤에 괄호 ( ) 를 붙여야 함수가 실행됩니다.\n  makeRow(member)   // 실행! 결과를 돌려받음\n  makeRow           // 실행 안 됨. 함수 '자체'를 가리킬 뿐\n\n이름만 쓰고 괄호를 빼먹으면 함수 안의 코드는 한 줄도 실행되지 않습니다. 그 상태로 페이지에 붙이면 함수의 설계도(코드)가 글자로 찍혀 나오기도 해요.\n\n또 하나. 함수 안에서는 괄호에 적은 이름(매개변수)만 쓸 수 있습니다.\n  function show(member) { return student.name; }  // ✘ student 는 모르는 이름\n  function show(member) { return member.name; }   // ✔\n모르는 이름을 쓰면 ReferenceError: … is not defined 오류가 납니다.\n\n표에서 한 줄은 tr, 한 칸은 td 입니다. document.createElement('tr') 로 줄을 만들고 표.append(줄) 로 붙입니다."
+      "버튼을 눌렀을 때 무언가 일어나게 하려면 '이벤트 리스너'를 붙입니다.\n" +
+      "  button.addEventListener('click', showList);\n\n" +
+      "이벤트 이름은 'click', 'input', 'keydown' 처럼 on 없이 씁니다. HTML 속성(onclick=\"…\")과 헷갈려 'onclick' 이라고 쓰면 그런 이벤트는 없어서 버튼을 아무리 눌러도 반응이 없어요.\n\n" +
+      "두 번째 재료로는 함수 '자체'를 넘깁니다.\n" +
+      "  addEventListener('click', showList)     // ✔ 클릭할 때 실행\n" +
+      "  addEventListener('click', showList())   // ✘ 지금 바로 실행돼 버림\n\n" +
+      "덧붙여, 배열을 반복할 때 for…in 과 for…of 는 다릅니다.\n" +
+      "  for (const m in members)  // m = '0', '1', '2'  (번호)\n" +
+      "  for (const m of members)  // m = { name: … }   (실제 값)\n" +
+      "번호로 m.name 을 꺼내면 undefined 가 나옵니다."
   },
   { title: "React 맛보기", color: "#2b8fa8", text:
       "React는 화면을 '컴포넌트'라는 작은 부품으로 나눠 만드는 라이브러리입니다. 버튼, 카드, 목록처럼 반복해서 쓰는 조각을 함수 하나로 만들어 두고 필요한 곳에 가져다 씁니다.\n\n컴포넌트 안에서는 JSX라는 문법으로 HTML처럼 보이는 코드를 쓸 수 있습니다. 화면에 따라 바뀌는 값은 '상태(state)'로 관리하는데, useState라는 도구로 만들고 값이 바뀌면 화면이 자동으로 다시 그려집니다.\n\n이 책은 설치 방법과 첫 번째 예제(숫자를 올리는 카운터)까지 안내합니다. 따라 하려면 Node.js와 패키지 관리자가 먼저 필요합니다." },
   {
-    title: "돌려주기의 비밀", color: "#2f7d6d",
+    title: "배열 삼총사", color: "#2f7d6d",
     text:
-      "함수가 일을 마친 뒤 결과를 바깥으로 내보내는 것이 return 입니다.\n  function makeName(n) { return n + ' Club'; }   // 돌려줌 ✔\n  function makeName(n) { const t = n + ' Club'; } // 안 돌려줌 ✘\n\n함수 안에서 아무리 열심히 글자를 만들어도 return 으로 돌려주지 않으면, 바깥에서 받는 값은 undefined 입니다. 그 값을 화면에 넣으면 글자 'undefined' 가 그대로 찍혀요.\n\n또 하나. 함수를 부를 때는 만든 이름과 철자가 똑같아야 합니다. makeTitle 로 만들고 makeTitel 로 부르면 컴퓨터는 그런 이름을 모른다며 ReferenceError: makeTitel is not defined 오류를 냅니다."
+      "배열에는 반복을 대신해 주는 편리한 메서드가 있습니다.\n" +
+      "  filter  — 조건이 true 인 것만 골라 새 배열로\n" +
+      "  map     — 하나씩 바꿔서 새 배열로\n" +
+      "  forEach — 하나씩 꺼내서 일만 시킴 (돌려주는 값 없음)\n\n" +
+      "filter 조건에서 자주 하는 실수는 자료형입니다. === 는 값뿐 아니라 자료형까지 같아야 true 예요.\n" +
+      "  true === true     // true\n" +
+      "  true === 'true'   // false  ← 따옴표가 붙으면 문자열!\n" +
+      "조건이 한 번도 맞지 않으면 filter 결과는 빈 배열 [] 이 됩니다.\n\n" +
+      "map 에 화살표 함수를 쓸 때 중괄호 { } 를 열면 return 을 직접 적어야 합니다.\n" +
+      "  arr.map(x => x * 2)            // [2, 4, 6]\n" +
+      "  arr.map(x => { x * 2; })       // [undefined, undefined, undefined]\n" +
+      "  arr.map(x => { return x * 2; }) // [2, 4, 6]"
   },
 ];
 
 /* ---------- 미션 데이터 ---------- */
+/*
+ * 각 미션의 check()는 sandbox iframe 안에서 실행됩니다(바깥 변수 사용 금지).
+ * action()이 있으면 사용자 코드 실행 후 → action() 실행(예: 버튼 클릭) → check() 순서로 진행합니다.
+ * check()가 돌려주는 data는 서버(server.js)의 정답 검증 형식과 같아야 합니다.
+ */
 const missionData = [
-  /* ===== 미션 1: 이미지 복구하기 (함수를 부를 때 인자 넣기) ===== */
+  /* ===== 미션 1: 이미지 복구하기 (querySelector vs querySelectorAll + var/let 스코프) ===== */
   {
     title: "이미지 복구하기",
     prompt:
-      "[상황] 동아리 웹페이지의 사진 " + PHOTOS.length + "장이 깨져 보입니다. 사진 한 장을 연결해 주는 함수 showPhoto가 있는데, 부르는 방법에 문제가 있어요.\n" +
-      "[할 일] 사진 " + PHOTOS.length + "장이 모두 알맞은 주소로 연결되도록 코드를 고치세요.\n" +
-      "[알아두면 좋은 말] 함수는 '재료를 받아서 일하는 작은 기계'예요. 재료(인자)는 함수 이름 뒤 괄호 안에 쉼표로 구분해 넣습니다. 예) showPhoto(사진 자리, 사진 주소)",
+      "[상황] 동아리 웹페이지의 사진 " + PHOTOS.length + "장이 깨져 보입니다. 사진 자리(.gallery-img)를 찾아 반복문으로 주소를 연결하는 코드가 있는데, 사진이 하나도 나오지 않아요.\n" +
+      "[할 일] 사진 " + PHOTOS.length + "장이 모두 순서대로 알맞은 주소로 연결되도록 코드를 고치세요.\n" +
+      "[알아두면 좋은 말] querySelector는 요소를 '하나'만, querySelectorAll은 '전부' 가져옵니다. 그리고 var와 let은 반복문 안에서 다르게 동작해요. 특히 나중에 실행되는 함수(setTimeout) 안에서요!",
     starterCode:
-      "// 사진 자리(img)와 사진 주소(url)를 받아서 사진을 연결해 주는 함수\n" +
-      "function showPhoto(img, url) {\n" +
-      "  img.src = url;\n" +
-      "}\n\n" +
-      "// 웹페이지의 사진 자리들과 사진 주소 목록 (0번째, 1번째, ... 순서)\n" +
-      "const images = document.querySelectorAll('.gallery-img');\n" +
+      "// 사진 주소 목록 (0번째, 1번째, ... 순서)\n" +
       "const urls = [\n" +
       PHOTOS.map((p) => "  '" + p.src + "'").join(",\n") + "\n" +
       "];\n\n" +
-      "// 사진을 한 장씩 연결합니다.\n" +
-      PHOTOS.map((p, i) => "showPhoto(images[" + i + "]);").join("\n"),
+      "// 웹페이지의 사진 자리(.gallery-img)들을 가져옵니다.\n" +
+      "const images = document.querySelector('.gallery-img');\n\n" +
+      "// 사진을 한 장씩 불러와 연결합니다. (setTimeout: 잠시 뒤에 실행)\n" +
+      "for (var i = 0; i < images.length; i++) {\n" +
+      "  setTimeout(function () {\n" +
+      "    images[i].src = urls[i];\n" +
+      "  }, 0);\n" +
+      "}",
     expected: PHOTOS.map((p) => p.src),
     dom: "<div id=\"gallery\">" + PHOTOS.map((p, i) => '<img class="gallery-img" alt="사진 ' + (i + 1) + '">').join("") + "</div>",
-    // 이 함수는 sandbox iframe 안에서 실행됩니다(바깥 변수 사용 금지).
     check: function (expected) {
       var imgs = Array.prototype.slice.call(document.querySelectorAll(".gallery-img"));
       if (imgs.length !== expected.length) return { ok: false, message: ".gallery-img 요소가 " + expected.length + "개여야 합니다." };
@@ -116,111 +157,131 @@ const missionData = [
         var e = strip(expected[i]);
         if (!s || (s !== e && !s.endsWith("/" + e))) wrong.push(i + 1);
       });
-      if (wrong.length === imgs.length) return { ok: false, message: "사진이 하나도 올바르게 연결되지 않았습니다. 현재 첫 번째 사진의 주소: \"" + imgs[0].getAttribute("src") + "\"" };
+      if (wrong.length === imgs.length && imgs.every(function (img) { return !img.getAttribute("src"); })) {
+        return { ok: false, message: "사진이 하나도 연결되지 않았습니다. 반복문이 한 번이라도 실행되었나요? images.length 값을 console.log로 확인해 보세요." };
+      }
       if (wrong.length) return { ok: false, message: wrong.join(", ") + "번째 사진의 주소가 올바르지 않습니다." };
-      return { ok: true, message: "정답입니다! 모든 사진이 순서대로 연결되었습니다.", data: {srcs:imgs.map(function(img){return img.getAttribute('src');})} };
+      return { ok: true, message: "정답입니다! 모든 사진이 순서대로 연결되었습니다.", data: { srcs: imgs.map(function (img) { return strip(img.getAttribute("src")).split("/").pop(); }) } }; // 서버는 파일 이름(imageN.png)으로 검증
     }
   },
 
-  /* ===== 미션 2: 텍스트 복구하기 (return 빠짐 + 함수 이름 오타) ===== */
+  /* ===== 미션 2: 텍스트 복구하기 (getElementById 사용법 + 템플릿 문자열) ===== */
   {
     title: "텍스트 복구하기",
     prompt:
-      "[상황] 동아리 소개 영역의 제목과 소개 글이 제대로 나타나지 않고, 콘솔에는 빨간 오류가 뜹니다.\n" +
+      "[상황] 동아리 소개 영역의 제목과 소개 글이 나타나지 않고, 콘솔에는 빨간 오류가 뜹니다.\n" +
       "[할 일] 제목에는 \"JS Club\", 소개에는 \"함께 배우고 함께 만드는 JavaScript 동아리\"가 나타나도록 코드를 고치세요.\n" +
-      "[알아두면 좋은 말] 함수는 일을 마친 뒤 return으로 결과를 돌려줍니다. return이 없으면 돌려받는 값이 없어서(undefined) 화면에 글자 'undefined'가 찍혀요. 또 함수를 부를 때는 만든 이름과 철자가 똑같아야 합니다.",
+      "[알아두면 좋은 말] 요소를 찾지 못하면 결과는 null이에요. 또 ${ }로 변수를 끼워 넣는 '템플릿 문자열'은 아무 따옴표에서나 동작하지 않습니다.",
     starterCode:
-      "// 이름(name)을 받아서 제목 글자를 만들어 주는 함수\n" +
-      "function makeTitle(name) {\n" +
-      "  const text = name + ' Club';\n" +
-      "}\n\n" +
-      "// 언어 이름(lang)을 받아서 소개 글자를 만들어 주는 함수\n" +
-      "function makeDescription(lang) {\n" +
-      "  return '함께 배우고 함께 만드는 ' + lang + ' 동아리';\n" +
-      "}\n\n" +
-      "const title = document.querySelector('#clubTitle');\n" +
+      "// 동아리 정보 객체\n" +
+      "const club = { name: 'JS', lang: 'JavaScript' };\n\n" +
+      "// 제목과 소개 글이 들어갈 요소를 찾습니다.\n" +
+      "const title = document.getElementById('#clubTitle');\n" +
       "const desc = document.querySelector('.club-desc');\n\n" +
-      "title.textContent = makeTitle('JS');\n" +
-      "desc.textContent = makeDesc('JavaScript');",
+      "// 템플릿 문자열로 글자를 만들어 넣습니다.\n" +
+      "title.textContent = '${club.name} Club';\n" +
+      "desc.textContent = '함께 배우고 함께 만드는 ${club.lang} 동아리';",
     dom: '<h1 id="clubTitle"></h1><p class="club-desc"></p>',
     check: function () {
       var norm = function (v) { return String(v || "").replace(/\s+/g, " ").trim().replace(/\.$/, ""); };
       var title = norm(document.getElementById("clubTitle").textContent);
       var desc = norm(document.querySelector(".club-desc").textContent);
+      if (title.indexOf("${") !== -1 || desc.indexOf("${") !== -1) return { ok: false, message: "화면에 ${...} 가 글자 그대로 찍혔습니다. 변수 값이 들어가지 않았어요. 현재 제목: \"" + title + "\"" };
       if (title !== "JS Club") return { ok: false, message: "제목이 \"JS Club\"이 아닙니다. 현재: \"" + title + "\"" };
       if (desc !== "함께 배우고 함께 만드는 JavaScript 동아리") return { ok: false, message: "소개 글이 올바르지 않습니다. 현재: \"" + desc + "\"" };
       return { ok: true, message: "정답입니다! 제목과 소개 글이 복구되었습니다.", data: { title: title, desc: desc } };
     }
   },
 
-  /* ===== 미션 3: 활동 정보 복구하기 (인자의 순서) ===== */
+  /* ===== 미션 3: 활동 정보 복구하기 (filter + === 자료형 비교 + 화살표 함수 return) ===== */
   {
     title: "활동 정보 복구하기",
     prompt:
-      "[상황] 활동 목록의 글자가 엉망입니다. 활동 한 줄을 추가해 주는 함수 addActivity는 (이름, 요일, 시간) 순서로 재료를 받아요.\n" +
-      "[할 일] 활동 3개가 \"알고리즘 스터디 - 화요일 18시\"처럼 올바르게 나오도록 코드를 고치세요.\n" +
-      "[알아두면 좋은 말] 함수를 부를 때 넣는 값은 함수가 재료를 받는 순서대로 짝지어져요. 순서가 바뀌면 값이 엉뚱한 자리에 들어갑니다.",
+      "[상황] '모집 중인 활동' 목록이 비어 있습니다. 활동 배열에서 모집 중(open이 true)인 것만 골라 글자로 바꾼 뒤 목록에 붙이는 코드인데 어딘가 잘못됐어요.\n" +
+      "[할 일] 모집 중인 활동 3개가 \"알고리즘 스터디 - 화요일 18시\"처럼 순서대로 나오도록 코드를 고치세요.\n" +
+      "[알아두면 좋은 말] filter는 조건이 true인 것만 고르고, map은 하나씩 바꾼 새 배열을 만듭니다. ===는 자료형까지 같아야 true이고, 화살표 함수에서 중괄호 { }를 쓰면 return을 직접 적어야 해요.",
     starterCode:
+      "const activities = [\n" +
+      "  { name: '알고리즘 스터디', day: '화', time: 18, open: true },\n" +
+      "  { name: '종강 파티', day: '토', time: 20, open: false },\n" +
+      "  { name: '프로젝트 해커톤', day: '금', time: 19, open: true },\n" +
+      "  { name: 'DOM 세미나', day: '목', time: 17, open: true }\n" +
+      "];\n" +
       "const list = document.querySelector('#activityList');\n\n" +
-      "// 활동 한 줄을 목록에 추가하는 함수: (이름, 요일, 시간) 순서로 받습니다.\n" +
-      "function addActivity(name, day, time) {\n" +
+      "// 1) 모집 중인(open이 true인) 활동만 고릅니다.\n" +
+      "const openActivities = activities.filter((a) => a.open === 'true');\n\n" +
+      "// 2) 활동마다 \"이름 - 요일요일 시간시\" 글자를 만듭니다.\n" +
+      "const texts = openActivities.map((a) => {\n" +
+      "  `${a.name} - ${a.day}요일 ${a.time}시`;\n" +
+      "});\n\n" +
+      "// 3) 글자마다 <li>를 만들어 목록에 붙입니다.\n" +
+      "texts.forEach((text) => {\n" +
       "  const li = document.createElement('li');\n" +
-      "  li.textContent = name + ' - ' + day + '요일 ' + time + '시';\n" +
+      "  li.textContent = text;\n" +
       "  list.append(li);\n" +
-      "}\n\n" +
-      "addActivity('화', '알고리즘 스터디', 18);\n" +
-      "addActivity('금', '프로젝트 해커톤', 19);\n" +
-      "addActivity('목', 'DOM 세미나', 17);",
+      "});",
     dom: '<ul id="activityList"></ul>',
     check: function () {
-      var expected = [["알고리즘 스터디", "화", 18], ["프로젝트 해커톤", "금", 19], ["DOM 세미나", "목", 17]];
+      var expected = ["알고리즘 스터디 - 화요일 18시", "프로젝트 해커톤 - 금요일 19시", "DOM 세미나 - 목요일 17시"];
       var items = Array.prototype.slice.call(document.querySelectorAll("#activityList li"));
-      if (items.length === 0) return { ok: false, message: "목록 안에 <li>가 하나도 없습니다." };
-      if (items.length !== expected.length) return { ok: false, message: "<li>가 " + items.length + "개입니다. 활동은 정확히 " + expected.length + "개여야 합니다." };
-      var texts = [];
+      if (items.length === 0) return { ok: false, message: "목록 안에 <li>가 하나도 없습니다. filter가 고른 활동이 있는지 console.log로 확인해 보세요." };
+      if (items.length !== expected.length) return { ok: false, message: "<li>가 " + items.length + "개입니다. 모집 중인 활동은 정확히 " + expected.length + "개여야 합니다." };
+      var texts = items.map(function (li) { return String(li.textContent || "").replace(/\s+/g, " ").trim(); });
+      if (texts.every(function (t) { return t === "" || t === "undefined"; })) return { ok: false, message: "<li>는 3개인데 글자가 비어 있습니다. map이 값을 돌려주고 있나요?" };
       for (var i = 0; i < expected.length; i++) {
-        var text = String(items[i].textContent || "").replace(/\s+/g, " ").trim();
-        texts.push(text);
-        var e = expected[i];
-        if (text.indexOf(e[0]) !== 0 || text.indexOf(e[1] + "요일") === -1 || text.indexOf(e[2] + "시") === -1) {
-          return { ok: false, message: (i + 1) + "번째 줄이 올바르지 않습니다. (예: " + e[0] + " - " + e[1] + "요일 " + e[2] + "시) 현재: \"" + text + "\"" };
-        }
+        if (texts[i] !== expected[i]) return { ok: false, message: (i + 1) + "번째 줄이 올바르지 않습니다. (정답 예: " + expected[i] + ") 현재: \"" + texts[i] + "\"" };
       }
-      return { ok: true, message: "정답입니다! 활동 정보 3개가 목록에 표시되었습니다.", data: { items: texts } };
+      return { ok: true, message: "정답입니다! 모집 중인 활동 3개가 목록에 표시되었습니다.", data: { items: texts } };
     }
   },
 
-  /* ===== 미션 4: 부원 명단 복구하기 (함수 호출 괄호 + 매개변수 이름) ===== */
+  /* ===== 미션 4: 부원 명단 복구하기 (addEventListener 이벤트 이름 + for...in vs for...of) ===== */
   {
     title: "부원 명단 복구하기",
     prompt:
-      "[상황] 부원 명단 표가 제대로 나오지 않습니다. 표 한 줄을 만들어 주는 함수 makeRow에 문제가 있어요.\n" +
-      "[할 일] 부원 3명이 이름과 \"N학년\" 두 칸으로 표에 한 줄씩 보이도록 코드를 고치세요.\n" +
-      "[알아두면 좋은 말] 함수를 '실행'하려면 이름 뒤에 괄호 ( )를 붙여야 하고, 함수 안에서는 괄호 안에 적은 재료 이름(매개변수)만 쓸 수 있어요.",
+      "[상황] [명단 불러오기] 버튼을 누르면 부원 명단 표가 나타나야 하는데, 버튼을 눌러도 아무 반응이 없습니다.\n" +
+      "[할 일] 버튼을 '클릭했을 때' 부원 3명이 이름과 \"N학년\" 두 칸으로 표에 한 줄씩 보이도록 코드를 고치세요. (채점할 때 버튼을 자동으로 한 번 눌러 봅니다)\n" +
+      "[알아두면 좋은 말] addEventListener(이벤트 이름, 함수)로 이벤트를 연결해요. 그리고 배열을 반복할 때 for...in과 for...of는 꺼내 주는 것이 서로 다릅니다.",
     starterCode:
       "const members = [\n" +
-      "  { name: '박서연', grade: 3 },\n" +
-      "  { name: '김하늘', grade: 2 },\n" +
-      "  { name: '최민준', grade: 1 }\n" +
+      "  { name: '김숭실', grade: 3 },\n" +
+      "  { name: '홍길동', grade: 2 },\n" +
+      "  { name: '이슈아', grade: 1 }\n" +
       "];\n" +
-      "const body = document.querySelector('#memberBody');\n\n" +
+      "const body = document.querySelector('#memberBody');\n" +
+      "const button = document.querySelector('#loadMembers');\n\n" +
       "// 부원 한 명(member)을 받아서 표 한 줄(<tr>)을 만들어 돌려주는 함수\n" +
       "function makeRow(member) {\n" +
       "  const tr = document.createElement('tr');\n" +
-      "  tr.innerHTML = '<td>' + student.name + '</td><td>' + student.grade + '학년</td>';\n" +
+      "  const nameCell = document.createElement('td');\n" +
+      "  nameCell.textContent = member.name;\n" +
+      "  const gradeCell = document.createElement('td');\n" +
+      "  gradeCell.textContent = member.grade + '학년';\n" +
+      "  tr.append(nameCell, gradeCell);\n" +
       "  return tr;\n" +
       "}\n\n" +
-      "// 부원마다 한 줄씩 표에 붙입니다.\n" +
-      "for (const member of members) {\n" +
-      "  body.append(makeRow);\n" +
-      "}",
-    dom: '<table><tbody id="memberBody"></tbody></table>',
+      "// 표를 비우고 부원마다 한 줄씩 붙이는 함수\n" +
+      "function showMembers() {\n" +
+      "  body.innerHTML = '';\n" +
+      "  for (const member in members) {\n" +
+      "    body.append(makeRow(member));\n" +
+      "  }\n" +
+      "}\n\n" +
+      "// 버튼을 클릭하면 명단을 보여 줍니다.\n" +
+      "button.addEventListener('onclick', showMembers);",
+    dom: '<button id="loadMembers" type="button">명단 불러오기</button><table><tbody id="memberBody"></tbody></table>',
+    // 사용자 코드 실행 뒤, 채점 전에 버튼을 한 번 클릭합니다.
+    action: function () {
+      document.body.setAttribute("data-rows-before", String(document.querySelectorAll("#memberBody tr").length));
+      var button = document.getElementById("loadMembers");
+      if (button) button.click();
+    },
     check: function () {
-      var expected = [["박서연", 3], ["김하늘", 2], ["최민준", 1]];
+      var expected = [["김숭실", 3], ["홍길동", 2], ["이슈아", 1]];
+      if (!document.getElementById("loadMembers")) return { ok: false, message: "#loadMembers 버튼이 사라졌습니다. 버튼은 그대로 두세요." };
+      if (Number(document.body.getAttribute("data-rows-before")) > 0) return { ok: false, message: "버튼을 누르기도 전에 명단이 나타났습니다. 함수가 '클릭할 때' 실행되도록 연결했나요? (함수 이름 뒤 괄호 주의)" };
       var rows = Array.prototype.slice.call(document.querySelectorAll("#memberBody tr"));
-      var bodyText = String(document.getElementById("memberBody").textContent || "");
-      if (rows.length === 0 && bodyText.indexOf("function") !== -1) return { ok: false, message: "표에 <tr> 대신 함수 코드가 글자로 붙었습니다. 함수가 실행되고 있나요?" };
-      if (rows.length === 0) return { ok: false, message: "표가 아직 비어 있습니다." };
+      if (rows.length === 0) return { ok: false, message: "버튼을 눌렀지만 표가 비어 있습니다. 클릭 이벤트가 제대로 연결되었나요?" };
       if (rows.length !== expected.length) return { ok: false, message: "표에 " + rows.length + "줄이 있습니다. 부원 " + expected.length + "명이 한 줄씩 있어야 합니다." };
       var out = [];
       for (var i = 0; i < expected.length; i++) {
@@ -228,11 +289,11 @@ const missionData = [
         if (cells.length < 2) return { ok: false, message: (i + 1) + "번째 줄에는 <td>가 2칸(이름, 학년) 필요합니다." };
         var name = String(cells[0].textContent).trim();
         var grade = String(cells[1].textContent).trim();
-        if (name !== expected[i][0]) return { ok: false, message: (i + 1) + "번째 줄은 \"" + expected[i][0] + "\"이어야 합니다. 현재: \"" + name + "\"" };
-        if (grade.indexOf(String(expected[i][1])) === -1) return { ok: false, message: (i + 1) + "번째 줄의 둘째 칸에 " + expected[i][1] + "학년이 적혀야 합니다. 현재: \"" + grade + "\"" };
+        if (name !== expected[i][0]) return { ok: false, message: (i + 1) + "번째 줄 이름은 \"" + expected[i][0] + "\"이어야 합니다. 현재: \"" + name + "\" — 반복문이 꺼내 주는 값을 console.log로 확인해 보세요." };
+        if (grade !== expected[i][1] + "학년") return { ok: false, message: (i + 1) + "번째 줄의 둘째 칸은 \"" + expected[i][1] + "학년\"이어야 합니다. 현재: \"" + grade + "\"" };
         out.push(name + " · " + grade);
       }
-      return { ok: true, message: "정답입니다! 부원 명단이 복구되었습니다.", data: { rows: out } };
+      return { ok: true, message: "정답입니다! 버튼을 누르자 부원 명단이 복구되었습니다.", data: { rows: out } };
     }
   }
 ];
@@ -626,10 +687,11 @@ function buildSandboxDoc(id, mission, code) {
   // </script> 등이 코드에 섞여 있어도 안전하도록 < 문자를 이스케이프
   const safe = (value) => JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   const checkSource = "(" + String(mission.check) + ")(" + JSON.stringify(mission.expected ?? null) + ")";
+  const actionSource = mission.action ? "(" + String(mission.action) + ")()" : "";
   return (
     "<!doctype html><html><body>" + mission.dom + "<script>" +
     "(function () {" +
-    "var ID = " + safe(id) + ", USER_CODE = " + safe(code) + ", CHECK = " + safe(checkSource) + ";" +
+    "var ID = " + safe(id) + ", USER_CODE = " + safe(code) + ", CHECK = " + safe(checkSource) + ", ACTION = " + safe(actionSource) + ";" +
     "var logs = [], err = null;" +
     "function fmt(args) { return Array.prototype.map.call(args, function (x) { if (typeof x === 'string') return x; try { return JSON.stringify(x); } catch (e) { return String(x); } }).join(' '); }" +
     "['log','info','warn','error'].forEach(function (k) { console[k] = function () { logs.push((k === 'log' || k === 'info' ? '' : '[' + k + '] ') + fmt(arguments)); }; });" +
@@ -638,11 +700,17 @@ function buildSandboxDoc(id, mission, code) {
     "err = { name: (er && er.name) || 'Error', message: (er && er.message) || String(e.message || '').replace(/^Uncaught\\s+(\\w+:\\s*)?/, ''), line: e.lineno || 0, col: e.colno || 0 }; e.preventDefault(); });" +
     // 사용자 코드는 <script>로 실행해야 줄 번호가 코드 기준(1번 줄부터)으로 나온다
     "var s = document.createElement('script'); s.textContent = USER_CODE; document.body.appendChild(s);" +
-    "setTimeout(function () {" +
+    // (action이 있으면) 버튼 클릭 같은 동작을 먼저 해 본 뒤 채점한다
+    "function grade() {" +
     "var result = { ok: false, logs: logs, error: err, message: '', data: null };" +
     "if (!err) { try { var c = (0, eval)(CHECK); result.ok = !!c.ok; result.message = c.message || ''; result.data = c.data || null; }" +
     "catch (e) { result.message = '채점 중 오류가 발생했습니다: ' + e.message; } }" +
     "parent.postMessage({ id: ID, result: result }, '*');" +
+    "}" +
+    "setTimeout(function () {" +
+    "if (!ACTION || err) return grade();" +
+    "try { (0, eval)(ACTION); } catch (e) { if (!err) err = { name: e.name || 'Error', message: e.message, line: 0, col: 0 }; }" +
+    "setTimeout(grade, 60);" +
     "}, 60);" +
     "})();" +
     "</script></body></html>"

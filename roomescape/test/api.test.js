@@ -27,7 +27,7 @@ const STARTER=[
  ['js','mission1',{srcs:['image1.png','image2.png','image3.png','image4.png']}],
  ['js','mission2',{title:'JS Club',desc:'함께 배우고 함께 만드는 JavaScript 동아리'}],
  ['js','mission3',{items:['알고리즘 스터디 - 화요일 18시','프로젝트 해커톤 - 금요일 19시','DOM 세미나 - 목요일 17시']}],
- ['js','mission4',{rows:['박서연 · 3학년','김하늘 · 2학년','최민준 · 1학년']}],
+ ['js','mission4',{rows:['김숭실 · 3학년','홍길동 · 2학년','이슈아 · 1학년']}],
 ];
 test('health, auth, server-side validation, order, pause, ranking persist',async()=>{
   const created=await call('POST','/api/plays',{nickname:'테스트유저'});

@@ -6,16 +6,16 @@
   <title>JavaScript 동아리방</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="../common/hud.css">
   <script src="../common/api.js"></script>
   <script src="../common/hint.js"></script>
-  <script src="app.js" defer></script>
+  <script src="JS/app.js" defer></script>
 </head>
 <body>
   <!-- 배경음악 저작권: Pumpupthemind -->
-  <!-- 배경음악: 사용자 동작 후 app.js에서 재생을 시작해야 자동재생 제한을 피할 수 있습니다. -->
-  <audio id="bgm" src="js_room_BGM.mp3" loop preload="auto"></audio>
+  <!-- 배경음악: 사용자 동작 후 JS/app.js에서 재생을 시작해야 자동재생 제한을 피할 수 있습니다. -->
+  <audio id="bgm" src="assets/js_room_BGM.mp3" loop preload="auto"></audio>
   <main class="game">
     <section class="room" aria-label="JavaScript 동아리방">
       <header class="hud">
@@ -53,7 +53,7 @@
         <ol id="checklistItems"></ol>
       </aside>
 
-      <!-- 버튼 위치는 style.css의 .computer-hotspot / .board-hotspot / .book-hotspot (사진 기준 %) -->
+      <!-- 버튼 위치는 CSS/style.css의 .computer-hotspot / .board-hotspot / .book-hotspot (사진 기준 %) -->
       <div class="stage" id="stage">
         <button class="hotspot computer-hotspot" id="computerHotspot" type="button">
           <span class="hotspot-icon">⌘</span><span>컴퓨터<small>미션 4개</small></span>
@@ -144,7 +144,7 @@
     </section>
   </div>
 
-  <!-- 배경음악 설정 팝업: 켜기/끄기 + 볼륨만 조절 (음악 파일은 app.js의 BGM_SRC에서 지정) -->
+  <!-- 배경음악 설정 팝업: 켜기/끄기 + 볼륨만 조절 (음악 파일은 JS/app.js의 BGM_SRC에서 지정) -->
   <div class="modal-backdrop music-backdrop" id="musicModal" hidden>
     <section class="hint-window music-window" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
       <header class="hint-header"><h2 id="musicTitle">배경음악 설정</h2><button class="icon-button" id="closeMusic" type="button" aria-label="닫기">×</button></header>

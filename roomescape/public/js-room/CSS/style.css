@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 배경 사진은 stage에 깔고, 화면을 꽉 채우도록(cover) 크기를 계산합니다. 버튼은 stage 안의 % 좌표라 사진과 항상 같이 움직입니다. */
 .stage { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100vh * 2213 / 1652)); aspect-ratio: 2213 / 1652; transform: translate(-50%, -50%);
-  background: url("./clubroom.png") center / 100% 100% no-repeat, radial-gradient(ellipse at 50% 30%, #8c7964 0%, #4c4138 46%, #252a2b 100%); }
+  background: url("../assets/clubroom.png") center / 100% 100% no-repeat, radial-gradient(ellipse at 50% 30%, #8c7964 0%, #4c4138 46%, #252a2b 100%); }
 .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #10131355, transparent 22%, transparent 78%, #10131370); pointer-events: none; }
 
 /* ---------- 상단 바 ---------- */

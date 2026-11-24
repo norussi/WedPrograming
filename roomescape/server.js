@@ -151,7 +151,7 @@ function valid(room,mission,proof,p) {
       case 'mission1': return Array.isArray(proof.srcs) && proof.srcs.length===4 && proof.srcs.every((s,i)=>typeof s==='string' && s.replace(/^\.\//,'')===`image${i+1}.png`);
       case 'mission2': return proof.title==='JS Club' && proof.desc==='함께 배우고 함께 만드는 JavaScript 동아리';
       case 'mission3': return Array.isArray(proof.items) && proof.items.length===3 && ['알고리즘 스터디 - 화요일 18시','프로젝트 해커톤 - 금요일 19시','DOM 세미나 - 목요일 17시'].every((v,i)=>proof.items[i]===v);
-      case 'mission4':return Array.isArray(proof.rows) && proof.rows.length===3 && ['박서연 · 3학년','김하늘 · 2학년','최민준 · 1학년'].every((v,i)=>proof.rows[i]===v);
+      case 'mission4':return Array.isArray(proof.rows) && proof.rows.length===3 && ['김숭실 · 3학년','홍길동 · 2학년','이슈아 · 1학년'].every((v,i)=>proof.rows[i]===v);
     }
   }
   return false;
