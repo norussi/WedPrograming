@@ -172,6 +172,8 @@ const missionData = [
       "[상황] 동아리 소개 영역의 제목과 소개 글이 나타나지 않고, 콘솔에는 빨간 오류가 뜹니다.\n" +
       "[할 일] 제목에는 \"JS Club\", 소개에는 \"함께 배우고 함께 만드는 JavaScript 동아리\"가 나타나도록 코드를 고치세요.\n" +
       "[알아두면 좋은 말] 요소를 찾지 못하면 결과는 null이에요. 또 ${ }로 변수를 끼워 넣는 '템플릿 문자열'은 아무 따옴표에서나 동작하지 않습니다.",
+    // 미션 창에 복사 버튼으로 보여 줄 기호 (키보드로 치기 어려운 문자)
+    copyChars: [{ char: "`", label: "백틱" }],
     starterCode:
       "// 동아리 정보 객체\n" +
       "const club = { name: 'JS', lang: 'JavaScript' };\n\n" +
@@ -553,6 +555,7 @@ function renderMission(index) {
   const mission = missionData[index];
   $("#windowTitle").textContent = mission.title;
   $("#questionPrompt").textContent = mission.prompt;
+  renderCopyChars(mission.copyChars);
   $("#questionNumber").textContent = (index + 1) + " / " + missionData.length;
   editor.value = mission.draftCode ?? mission.starterCode;
   updateLineNumbers();
@@ -563,6 +566,56 @@ function renderMission(index) {
     tab.classList.toggle("active", tabIndex === index);
     tab.classList.toggle("done", state.solved[tabIndex]);
   });
+}
+
+/* ---------- 기호 복사 박스: 키보드로 치기 어려운 기호(예: 백틱)를 클릭 한 번으로 복사 ---------- */
+function renderCopyChars(chars) {
+  const box = $("#copyChars");
+  box.innerHTML = "";
+  box.hidden = !(chars && chars.length);
+  if (box.hidden) return;
+  const label = document.createElement("span");
+  label.className = "copy-chars-label";
+  label.textContent = "기호 복사:";
+  box.append(label);
+  chars.forEach(({ char, label: name }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-char";
+    button.title = name + " 기호 복사";
+    const sample = document.createElement("code");
+    sample.textContent = char;
+    const text = document.createElement("span");
+    text.textContent = name + " 복사";
+    button.append(sample, text);
+    button.addEventListener("click", async () => {
+      const ok = await copyText(char);
+      button.classList.toggle("copied", ok);
+      text.textContent = ok ? "복사됨! 편집기에 붙여넣기(Ctrl/⌘+V)" : "복사 실패 — 기호를 드래그해서 복사하세요";
+      clearTimeout(button._timer);
+      button._timer = setTimeout(() => { button.classList.remove("copied"); text.textContent = name + " 복사"; }, 1800);
+    });
+    box.append(button);
+  });
+  const tip = document.createElement("span");
+  tip.textContent = "(키보드 숫자 1 왼쪽, 영문 상태에서 입력)";
+  box.append(tip);
+}
+async function copyText(value) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(value); return true; }
+  } catch (error) { /* 아래 방법으로 다시 시도 */ }
+  // http:// 등 clipboard API를 못 쓰는 환경용 예비 방법
+  const temp = document.createElement("textarea");
+  temp.value = value;
+  temp.setAttribute("readonly", "");
+  temp.style.cssText = "position:fixed;left:-9999px;top:0;";
+  document.body.append(temp);
+  temp.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+  temp.remove();
+  return ok;
 }
 
 function updateLineNumbers(errorLine = 0) {
