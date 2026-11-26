@@ -69,10 +69,15 @@
   updateMusicUI();
   tryPlayMusic();
 
+  // ⋮ 메뉴를 숨기는 방식이 방마다 달라서(html-room: .hidden 클래스 / css·js-room: hidden 속성)
+  // 페이지가 처음 쓰던 방식 하나로만 닫는다. 둘 다 붙이면 그 방의 토글이 못 지워서 메뉴가 다시 안 열림.
+  const menuDropdown = $("#menuDropdown");
+  const menuUsesClass = !!menuDropdown && menuDropdown.classList.contains("hidden");
+
   // 이벤트
   $("#menuMusic").addEventListener("click", () => {
-    const dd = $("#menuDropdown");             // ⋮ 메뉴 닫기 (hidden 속성 / .hidden 클래스 둘 다 대응)
-    if (dd) { dd.hidden = true; dd.classList.add("hidden"); }
+    const dd = menuDropdown;
+    if (dd) { if (menuUsesClass) dd.classList.add("hidden"); else dd.hidden = true; }
     const t = $("#menuToggle"); if (t) t.setAttribute("aria-expanded", "false");
     openMusic();
   });
