@@ -133,6 +133,21 @@ app.post('/api/plays/:id/resume',auth,(req,res)=>{
   res.json(snapshot(p));
 });
 
+app.post('/api/plays/:id/restart-room',auth,(req,res)=>{
+  const p=req.play, room=req.body?.room;
+  if(!Object.hasOwn(MISSIONS,room))return error(res,400,'올바른 실습실이 아닙니다.');
+  const finalRoomReplay=room==='js' && p.completedAt!==null && stage(p)==='ending';
+  if(stage(p)!==room && !finalRoomReplay)return error(res,409,'현재 진행 중인 실습실만 다시 시작할 수 있습니다.');
+  for(const mission of MISSIONS[room]) {
+    delete p.solved[room][mission];
+    delete p.evidence[room][mission];
+  }
+  for(const key of Object.keys(p.hints)) if(key.startsWith(room+':')) delete p.hints[key];
+  if(finalRoomReplay) { p.completedAt=null; p.record=null; }
+  persist();
+  res.json(snapshot(p));
+});
+
 function valid(room,mission,proof,p) {
   if(!proof || typeof proof!=='object' || Array.isArray(proof))return false;
   if(room==='html') {
@@ -162,7 +177,9 @@ function finish(p) {
   p.completedAt=Date.now();
   if (p.pausedAt!==null) {p.pausedDurationMs+=Date.now()-p.pausedAt;p.pausedAt=null;}
   p.record={playId:p.id,nickname:p.nickname,elapsedSeconds:elapsed(p),hintCount:hintCount(p),completedAt:new Date(p.completedAt).toISOString()};
-  db.rankings.push(p.record);
+  const previousRecord=db.rankings.findIndex(r=>r.playId===p.id);
+  if(previousRecord>=0) db.rankings[previousRecord]=p.record;
+  else db.rankings.push(p.record);
   db.rankings.sort((a,b)=>a.elapsedSeconds-b.elapsedSeconds||a.hintCount-b.hintCount||a.completedAt.localeCompare(b.completedAt));
   if(db.rankings.length>5000)db.rankings.length=5000;
   return p.record;

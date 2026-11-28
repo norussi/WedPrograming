@@ -403,9 +403,13 @@ function closeMenu() {
   $("#menuToggle").setAttribute("aria-expanded", "false");
 }
 function toggleMenu() { if (menuDropdown.hidden) openMenu(); else closeMenu(); }
-function restartFromMenu() {
+async function restartFromMenu() {
   closeMenu();
-  if (window.confirm('서버에 저장된 현재 기록은 유지됩니다. 새 게임을 시작할까요?')) location.href='../index.html?new=1';
+  if (!window.confirm('JavaScript 동아리방을 처음부터 다시 시작할까요? 앞 실습실의 진행과 경과 시간은 유지됩니다.')) return;
+  try {
+    await BreakAPI.restartRoom('js');
+    location.href = location.pathname + '?restart=1';
+  } catch (error) { BreakAPI.report(error); }
 }
 
 function init() {
@@ -443,7 +447,13 @@ function bindEvents() {
   $("#endingClose").addEventListener("click", () => {
     location.href = "../index.html?scene=ending";
   });
-  $("#retryButton").addEventListener("click",()=>{location.href="../index.html?new=1";});
+  $("#showClubSite").addEventListener("click", openClubShowcase);
+  $("#showcaseContinue").addEventListener("click", () => {
+    location.href = "../index.html?scene=ending";
+  });
+  $("#retryButton").addEventListener("click", () => {
+    if (window.confirm('새 플레이를 처음부터 시작할까요? 현재 플레이 기록은 보존됩니다.')) location.href='../index.html?new=1';
+  });
 
   // ⋮ 메뉴
   $("#menuToggle").addEventListener("click", toggleMenu);
@@ -484,8 +494,8 @@ function closeComputer() { computerModal.hidden = true; }
 
 /* 칠판: 미션 순서와 상관없이 섞여 있는 메모 */
 function showBoard() {
+  if (state.paused || !window.confirm("힌트를 사용하시겠습니까?")) return;
   BreakHint.add('js','mission'+(state.currentMission+1),1).catch(BreakAPI.report);
-  if (state.paused) return;
   $("#hintTitle").textContent = "JS Club 칠판";
   const notes = $("#hintText");
   notes.innerHTML = "";
@@ -506,8 +516,8 @@ function closeHint() { hintModal.hidden = true; }
 
 /* 책장: 여러 책 중 하나를 골라 읽어야 힌트를 찾을 수 있음 */
 function openBook() {
+  if (state.paused || !window.confirm("힌트를 사용하시겠습니까?")) return;
   BreakHint.add('js','mission'+(state.currentMission+1),2).catch(BreakAPI.report);
-  if (state.paused) return;
   renderBookshelf();
   bookModal.hidden = false;
   $("#closeBook").focus();
@@ -906,6 +916,17 @@ function restorePreviewItem(index, data) {
   } else if (index === 3) {
     setInfoSlot(2, "부원 명단\n" + (data.rows || []).map(clip).join("\n"));
   }
+}
+
+function openClubShowcase() {
+  const content = $("#showcaseContent");
+  content.replaceChildren();
+  const site = $(".web-preview").cloneNode(true);
+  site.classList.add("showcase-site");
+  content.append(site);
+  $("#endingModal").hidden = true;
+  $("#clubShowcase").hidden = false;
+  $("#showcaseContinue").focus();
 }
 
 function resetGame() {

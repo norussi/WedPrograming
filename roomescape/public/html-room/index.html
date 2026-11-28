@@ -26,8 +26,8 @@
     <div id="checkPanel" class="check-panel hidden"></div>
   </div>
   <div class="menu-wrap">
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span class="dots"><i></i><i></i><i></i></span></button>
-    <div class="menu-dropdown hidden" id="menuDropdown" role="menu">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false"><span class="dots"><i></i><i></i><i></i></span></button>
+    <div class="menu-dropdown" id="menuDropdown" role="menu" hidden>
       <button type="button" id="retryBtn"><span>↻</span>다시하기</button>
       <button type="button" id="mainBtn"><span>⌂</span>메인 화면</button>
       <button type="button" id="menuMusic"><span>♪</span>배경음악 설정</button>
@@ -87,7 +87,7 @@
     </div>
     <div class="prof" style="text-align:left"><small>웹프로그래밍 담당 교수</small><p id="profMsg"></p></div>
     <button class="btn primary block" id="nextBtn">CSS 디자인실로 이동 →</button>
-    <button class="linkbtn" id="replayBtn">이 방 처음부터 다시 하기</button>
+    <button class="linkbtn" id="replayBtn">처음부터 다시 시작</button>
   </div>
 </div>
 

@@ -164,8 +164,17 @@
       <h2 id="endingTitle">미션 완료!</h2>
       <p>JavaScript 동아리방을 탈출했습니다.</p>
       <p id="endingTime"></p>
+      <button class="ghost-button" id="showClubSite" type="button">완성된 동아리 웹페이지 보기</button>
       <button class="primary-button" id="endingClose" type="button">최종 성적 확인 →</button>
       <button class="primary-button" id="retryButton" type="button">다시 시작</button>
+    </section>
+  </div>
+
+  <div class="club-showcase-backdrop" id="clubShowcase" hidden>
+    <section class="club-showcase" role="dialog" aria-modal="true" aria-labelledby="showcaseTitle">
+      <header class="showcase-bar"><div><span class="showcase-mark">JS</span><strong id="showcaseTitle">JavaScript 동아리</strong></div><span class="showcase-address">js-club.local</span></header>
+      <div class="showcase-content" id="showcaseContent"></div>
+      <footer class="showcase-footer"><span>함께 배우고 함께 만드는 JavaScript 동아리</span><button class="primary-button" id="showcaseContinue" type="button">최종 성적 확인 →</button></footer>
     </section>
   </div>
 

@@ -31,18 +31,19 @@ function openQ(id) {
 function end(win) {
   clearInterval(tm);
   if ($('#modal').open) $('#modal').close();
-  $('#e-title').textContent = win ? '탈출 성공!' : '시간 초과';
-  $('#e-text').textContent = win ? 'JavaScript방으로 이동합니다…' : '제한 시간 안에 모든 퀴즈를 풀지 못했어요.';
+  $('#e-title').textContent = win ? 'CSS 디자인실 클리어!' : '시간 초과';
   $('#e-go').hidden = !win;
-  $('#e-retry').hidden = win;
+  $('#e-retry').hidden = false;
   $('#end').hidden = false;
-  $('#e-mark').textContent = win ? '✓' : '!';
   if (win) {
+    const play = JSON.parse(sessionStorage.getItem('break.play') || '{}');
+    $('#e-time').textContent = fmtMs(elapsed);
+    $('#e-hints').textContent = num(KEY.hints) + '회';
+    $('#e-prof-msg').textContent = `${play.nickname || '학생'} 학생, CSS 실습을 훌륭하게 마쳤어요. 선택자와 스타일을 잘 다뤘네요. 마지막 JavaScript 동아리방에서도 힘내요!`;
     const r = JSON.parse(localStorage.getItem(KEY.stage) || '{}') || {};
     r.css = { cleared: true, at: Date.now() };
     localStorage.setItem(KEY.stage, JSON.stringify(r));
     localStorage.setItem(KEY.elapsed, String(Math.round(elapsed)));
-    setTimeout(() => { location.href = '../js-room/index.html'; }, 3000);
   }
 }
 
@@ -75,11 +76,22 @@ $('#hint-btn').addEventListener('click', () => {
 /* [통합] ⋮ 메뉴 */
 $('#menu-btn').addEventListener('click', (e) => { e.stopPropagation(); $('#menuDropdown').hidden = !$('#menuDropdown').hidden; });
 document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) $('#menuDropdown').hidden = true; });
-$('#m-retry').addEventListener('click', () => {if(confirm('새 게임을 시작하시겠습니까?'))location.href='../index.html?new=1';});
+$('#m-retry').addEventListener('click', restartCssRoom);
 $('#m-main').addEventListener('click', () => { localStorage.setItem(KEY.elapsed, String(Math.round(elapsed))); location.href = '../index.html'; });
 $('#close').addEventListener('click', () => $('#modal').close());
 $('#cl-btn').addEventListener('click', () => { $('#checklist').hidden = !$('#checklist').hidden; });
-$('#e-retry').addEventListener('click', () => {location.href='../index.html?new=1';});
+$('#e-retry').addEventListener('click', () => {
+  if (confirm('새 플레이를 처음부터 시작할까요? 현재 플레이는 기록에 보존됩니다.')) location.href='../index.html?new=1';
+});
+$('#e-go').addEventListener('click', () => { location.href='../js-room/index.html'; });
+
+async function restartCssRoom() {
+  if (!confirm('CSS 디자인실을 처음부터 다시 시작할까요? 다른 실습실의 진행과 경과 시간은 유지됩니다.')) return;
+  try {
+    await BreakAPI.restartRoom('css');
+    location.href = location.pathname + '?restart=1';
+  } catch (e) { BreakAPI.report(e); }
+}
 
 prog();
 $('#total').textContent = fmtMs(elapsed);

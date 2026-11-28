@@ -56,6 +56,10 @@ function toast(msg) {
 
 /* ════════════ 상태 ════════════ */
 const qs = new URLSearchParams(location.search);
+if (qs.has('restart')) {
+  LS.del(K.html);
+  history.replaceState(null, '', location.pathname);
+}
 if (qs.has('reset')) {
   [K.html, K.elapsed, K.hints, K.stage].forEach(LS.del);
   history.replaceState(null, '', location.pathname);
@@ -502,19 +506,34 @@ $('#checkBtn').addEventListener('click', e => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('.check-wrap')) hide('#checkPanel'); });
 
-$('#menuToggle').addEventListener('click', e => { e.stopPropagation(); const d = $('#menuDropdown'); d.classList.toggle('hidden'); $('#menuToggle').setAttribute('aria-expanded', String(!d.classList.contains('hidden'))); });
-document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) { $('#menuDropdown').classList.add('hidden'); $('#menuToggle').setAttribute('aria-expanded', 'false'); } });
+$('#menuToggle').addEventListener('click', e => {
+  e.stopPropagation();
+  const d = $('#menuDropdown');
+  d.hidden = !d.hidden;
+  $('#menuToggle').setAttribute('aria-expanded', String(!d.hidden));
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.menu-wrap')) {
+    $('#menuDropdown').hidden = true;
+    $('#menuToggle').setAttribute('aria-expanded', 'false');
+  }
+});
 $('#pauseBtn').addEventListener('click', async () => { if (state.cleared) return; try { await BreakAPI.pause(); state.paused = true; save(); show('#pauseOv'); } catch(e){toast(e.message);} });
 $('#resumeBtn').addEventListener('click', async () => {try {await BreakAPI.resume(); hide('#pauseOv');state.paused=false;}catch(e){toast(e.message);} });
 $('#enterBtn').addEventListener('click', async () => {
   try{await BreakAPI.resume();state.entered=true;state.paused=false;save();hide('#introOv');sfx('click');}catch(e){toast(e.message);}
 });
 $('#nextBtn').addEventListener('click', () => { save(); location.href = CONFIG.nextStageUrl; });
-$('#retryBtn').addEventListener('click', () => $('#replayBtn').click());
+$('#retryBtn').addEventListener('click', restartHTMLRoom);
 $('#mainBtn').addEventListener('click', () => { save(); location.href = CONFIG.mainUrl; });
 $('#replayBtn').addEventListener('click', () => {
-  if (confirm('새 플레이를 시작하시겠습니까? 이전 기록은 서버에 보존됩니다.')) location.href = '../index.html?new=1';
+  if (confirm('새 플레이를 처음부터 시작할까요? 현재 플레이는 기록에 보존됩니다.')) location.href = '../index.html?new=1';
 });
+async function restartHTMLRoom() {
+  if (!confirm('HTML 실습실을 처음부터 다시 시작할까요? 다른 실습실의 진행과 경과 시간은 유지됩니다.')) return;
+  try { await BreakAPI.restartRoom('html'); location.href = location.pathname + '?restart=1'; }
+  catch (e) { toast(e.message); }
+}
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#missionOv').classList.contains('hidden')) closeMission();

@@ -1,0 +1,1040 @@
+{
+  "schema": 1,
+  "plays": {
+    "c637b333-a0cc-4fcf-8673-d4928ac73e97": {
+      "id": "c637b333-a0cc-4fcf-8673-d4928ac73e97",
+      "nickname": "A+희망",
+      "tokenHash": "0c5907352d9a163c24dfcd9752e4b1bd220f18d24ce098dea6e872644005ce02",
+      "createdAt": 1795491476179,
+      "startedAt": 1795491487299,
+      "pausedAt": null,
+      "pausedDurationMs": 1526,
+      "completedAt": 1795493033390,
+      "hints": {
+        "js:mission4:2": true,
+        "js:mission4:1": true
+      },
+      "solved": {
+        "html": {
+          "pc03": true,
+          "pc08": true,
+          "pc14": true,
+          "pc17": true
+        },
+        "css": {
+          "board": true,
+          "monitor": true,
+          "locker": true,
+          "desk": true
+        },
+        "js": {
+          "mission1": true,
+          "mission2": true,
+          "mission3": true,
+          "mission4": true
+        }
+      },
+      "evidence": {
+        "html": {
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "A+희망",
+            "status": "present"
+          },
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "board": {
+            "answer": "ssu2026"
+          },
+          "monitor": {
+            "answer": "173"
+          },
+          "locker": {
+            "answer": "714"
+          },
+          "desk": {
+            "answer": "3591"
+          }
+        },
+        "js": {
+          "mission1": {
+            "srcs": [
+              "image1.png",
+              "image2.png",
+              "image3.png",
+              "image4.png"
+            ]
+          },
+          "mission2": {
+            "title": "JS Club",
+            "desc": "함께 배우고 함께 만드는 JavaScript 동아리"
+          },
+          "mission3": {
+            "items": [
+              "알고리즘 스터디 - 화요일 18시",
+              "프로젝트 해커톤 - 금요일 19시",
+              "DOM 세미나 - 목요일 17시"
+            ]
+          },
+          "mission4": {
+            "rows": [
+              "김숭실 · 3학년",
+              "홍길동 · 2학년",
+              "이슈아 · 1학년"
+            ]
+          }
+        }
+      },
+      "record": {
+        "playId": "c637b333-a0cc-4fcf-8673-d4928ac73e97",
+        "nickname": "A+희망",
+        "elapsedSeconds": 1544,
+        "hintCount": 2,
+        "completedAt": "2026-11-24T04:03:53.390Z"
+      }
+    },
+    "19aa027b-9d3d-4c3d-ab05-cc58cf0df057": {
+      "id": "19aa027b-9d3d-4c3d-ab05-cc58cf0df057",
+      "nickname": "종강희망",
+      "tokenHash": "d7d3cf9713eb694884e5a304bb1ad495d5b3b1706314f51645de9d2bd9d0b6a6",
+      "createdAt": 1795493368659,
+      "startedAt": 1795493373021,
+      "pausedAt": null,
+      "pausedDurationMs": 1342,
+      "completedAt": null,
+      "hints": {
+        "js:mission2:2": true,
+        "js:mission2:1": true
+      },
+      "solved": {
+        "html": {
+          "pc03": true,
+          "pc08": true,
+          "pc14": true,
+          "pc17": true
+        },
+        "css": {
+          "board": true,
+          "desk": true,
+          "monitor": true,
+          "locker": true
+        },
+        "js": {}
+      },
+      "evidence": {
+        "html": {
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "종강희망",
+            "status": "present"
+          },
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "board": {
+            "answer": "ssu2026"
+          },
+          "desk": {
+            "answer": "3591"
+          },
+          "monitor": {
+            "answer": "173"
+          },
+          "locker": {
+            "answer": "714"
+          }
+        },
+        "js": {}
+      },
+      "record": null
+    },
+    "786af6cc-e6f4-40df-ba3f-f0941cc65a8a": {
+      "id": "786af6cc-e6f4-40df-ba3f-f0941cc65a8a",
+      "nickname": "종강희망",
+      "tokenHash": "c9521ed023db2c5fcda545149bfd1a46672a069403cd56b4339961a3e2a65070",
+      "createdAt": 1795659530776,
+      "startedAt": 1795659536325,
+      "pausedAt": null,
+      "pausedDurationMs": 2991,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "24ad22a5-e0df-4c94-adcc-7dc5a45a2548": {
+      "id": "24ad22a5-e0df-4c94-adcc-7dc5a45a2548",
+      "nickname": "종강희망",
+      "tokenHash": "7a1d3247b18f0b33289e4322d9e649f757ff061389d10c9acbdaf84fb81479b5",
+      "createdAt": 1795660082387,
+      "startedAt": 1795660086484,
+      "pausedAt": null,
+      "pausedDurationMs": 3710,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "457a3cb6-7750-4930-9d07-3e5b721a5c6f": {
+      "id": "457a3cb6-7750-4930-9d07-3e5b721a5c6f",
+      "nickname": "F학점탈출",
+      "tokenHash": "0da6525e2e746b56f8ae95c3a84bf83740032fdc4072bb79c9e892a20fd9e3ea",
+      "createdAt": 1795660226296,
+      "startedAt": 1795660236283,
+      "pausedAt": null,
+      "pausedDurationMs": 1159,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "8b500c8c-2b0e-47be-ad42-0714d1471bce": {
+      "id": "8b500c8c-2b0e-47be-ad42-0714d1471bce",
+      "nickname": "F학점탈출",
+      "tokenHash": "48c2d86b3c3f029149ae127c5e25125cee5419fbb279a2a4123393ba5f31a721",
+      "createdAt": 1795660277238,
+      "startedAt": 1795660288302,
+      "pausedAt": null,
+      "pausedDurationMs": 4692,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {
+          "pc03": true,
+          "pc08": true,
+          "pc14": true,
+          "pc17": true
+        },
+        "css": {
+          "monitor": true
+        },
+        "js": {}
+      },
+      "evidence": {
+        "html": {
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "F학점탈출",
+            "status": "present"
+          },
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc17": {
+            "location": "CSS_classroom"
+          }
+        },
+        "css": {
+          "monitor": {
+            "answer": "173"
+          }
+        },
+        "js": {}
+      },
+      "record": null
+    },
+    "bec129af-e455-4cd3-bbb6-04a9ef303f1c": {
+      "id": "bec129af-e455-4cd3-bbb6-04a9ef303f1c",
+      "nickname": "F학점탈출",
+      "tokenHash": "515070baa4d4b8644cddcf7a7c31768f5badcfb9ec41f5bb190222e87826d27d",
+      "createdAt": 1795665164030,
+      "startedAt": 1795665168327,
+      "pausedAt": 1795665170576,
+      "pausedDurationMs": 1360,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "9e2edb70-84c6-4aac-9a45-3d4d817fce13": {
+      "id": "9e2edb70-84c6-4aac-9a45-3d4d817fce13",
+      "nickname": "F학점탈출",
+      "tokenHash": "ff517edaaebc14cd37bf384617ebf97e075072dba133b18e2812849a184529f1",
+      "createdAt": 1795854528610,
+      "startedAt": 1795854534744,
+      "pausedAt": null,
+      "pausedDurationMs": 2295,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "80ca1539-2147-4cea-8592-763b5778910f": {
+      "id": "80ca1539-2147-4cea-8592-763b5778910f",
+      "nickname": "F학점탈출",
+      "tokenHash": "7c7d7ca5561752017dfa2ece8f620204ec2589dee6ec9a0c7f3530512e462779",
+      "createdAt": 1795854558494,
+      "startedAt": 1795854599178,
+      "pausedAt": null,
+      "pausedDurationMs": 1161,
+      "completedAt": 1795855682471,
+      "hints": {
+        "html:pc14:1": true
+      },
+      "solved": {
+        "html": {
+          "pc08": true,
+          "pc03": true,
+          "pc14": true,
+          "pc17": true
+        },
+        "css": {
+          "board": true,
+          "monitor": true,
+          "desk": true,
+          "locker": true
+        },
+        "js": {
+          "mission1": true,
+          "mission2": true,
+          "mission3": true,
+          "mission4": true
+        }
+      },
+      "evidence": {
+        "html": {
+          "pc08": {
+            "name": "F학점탈출",
+            "status": "present"
+          },
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "board": {
+            "answer": "ssu2026"
+          },
+          "monitor": {
+            "answer": "173"
+          },
+          "desk": {
+            "answer": "3591"
+          },
+          "locker": {
+            "answer": "714"
+          }
+        },
+        "js": {
+          "mission1": {
+            "srcs": [
+              "image1.png",
+              "image2.png",
+              "image3.png",
+              "image4.png"
+            ]
+          },
+          "mission2": {
+            "title": "JS Club",
+            "desc": "함께 배우고 함께 만드는 JavaScript 동아리"
+          },
+          "mission3": {
+            "items": [
+              "알고리즘 스터디 - 화요일 18시",
+              "프로젝트 해커톤 - 금요일 19시",
+              "DOM 세미나 - 목요일 17시"
+            ]
+          },
+          "mission4": {
+            "rows": [
+              "김숭실 · 3학년",
+              "홍길동 · 2학년",
+              "이슈아 · 1학년"
+            ]
+          }
+        }
+      },
+      "record": {
+        "playId": "80ca1539-2147-4cea-8592-763b5778910f",
+        "nickname": "F학점탈출",
+        "elapsedSeconds": 1082,
+        "hintCount": 1,
+        "completedAt": "2026-11-28T08:48:02.471Z"
+      }
+    },
+    "5b294318-d775-4659-ab3a-4493c53efd6b": {
+      "id": "5b294318-d775-4659-ab3a-4493c53efd6b",
+      "nickname": "F학점탈출",
+      "tokenHash": "84d2ba2f55ed9eb9380552878244b9725cc3ae26874b1385d38d7eaacd7e8a04",
+      "createdAt": 1795855902661,
+      "startedAt": 1795855907080,
+      "pausedAt": null,
+      "pausedDurationMs": 1212,
+      "completedAt": null,
+      "hints": {
+        "html:pc17:1": true,
+        "js:mission1:2": true,
+        "js:mission1:1": true
+      },
+      "solved": {
+        "html": {
+          "pc14": true,
+          "pc03": true,
+          "pc08": true,
+          "pc17": true
+        },
+        "css": {
+          "board": true,
+          "monitor": true,
+          "desk": true,
+          "locker": true
+        },
+        "js": {}
+      },
+      "evidence": {
+        "html": {
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "F학점탈출",
+            "status": "present"
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "board": {
+            "answer": "ssu2026"
+          },
+          "monitor": {
+            "answer": "173"
+          },
+          "desk": {
+            "answer": "3591"
+          },
+          "locker": {
+            "answer": "714"
+          }
+        },
+        "js": {}
+      },
+      "record": null
+    },
+    "da983b12-2591-41fa-88ab-23edd0972872": {
+      "id": "da983b12-2591-41fa-88ab-23edd0972872",
+      "nickname": "데모영상",
+      "tokenHash": "5e79241f003859a9234b7764409a8cf54df36a28f34400825946697e6c1ae457",
+      "createdAt": 1795856621997,
+      "startedAt": 1795856628381,
+      "pausedAt": null,
+      "pausedDurationMs": 1162,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "866276b0-bdbd-4dba-a726-0335daf680b1": {
+      "id": "866276b0-bdbd-4dba-a726-0335daf680b1",
+      "nickname": "데모영상",
+      "tokenHash": "484e6d70beae89bbc086e64f3bf4a94e607d0600b85ac7a6fd65a1590d8bb7b0",
+      "createdAt": 1795856637198,
+      "startedAt": 1795856645230,
+      "pausedAt": null,
+      "pausedDurationMs": 1180,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {
+          "pc14": true,
+          "pc03": true,
+          "pc08": true,
+          "pc17": true
+        },
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "데모영상",
+            "status": "present"
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "5509cf50-0037-4671-91fc-1bb02c4f5fe9": {
+      "id": "5509cf50-0037-4671-91fc-1bb02c4f5fe9",
+      "nickname": "데모영상",
+      "tokenHash": "013eb52b58ba94e1904a7c0b9f47abedd84a609bcecd33799169dc5c184c0028",
+      "createdAt": 1795856871891,
+      "startedAt": 1795856877757,
+      "pausedAt": null,
+      "pausedDurationMs": 862,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {
+          "pc14": true,
+          "pc03": true,
+          "pc08": true,
+          "pc17": true
+        },
+        "css": {
+          "monitor": true,
+          "desk": true,
+          "locker": true,
+          "board": true
+        },
+        "js": {}
+      },
+      "evidence": {
+        "html": {
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "데모영상",
+            "status": "present"
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "monitor": {
+            "answer": "173"
+          },
+          "desk": {
+            "answer": "3591"
+          },
+          "locker": {
+            "answer": "714"
+          },
+          "board": {
+            "answer": "ssu2026"
+          }
+        },
+        "js": {}
+      },
+      "record": null
+    },
+    "8c2f8013-9f0e-4ae5-91c1-c075a1cc8082": {
+      "id": "8c2f8013-9f0e-4ae5-91c1-c075a1cc8082",
+      "nickname": "F탈출",
+      "tokenHash": "0a9e6825b3e26ae0ed7a3b5a2a2a75f3fe0adf97408419b191937e3798c269a6",
+      "createdAt": 1795858419672,
+      "startedAt": null,
+      "pausedAt": null,
+      "pausedDurationMs": 0,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "e0e6b702-738a-4c67-9073-1ad8a2e8f748": {
+      "id": "e0e6b702-738a-4c67-9073-1ad8a2e8f748",
+      "nickname": "F탈출",
+      "tokenHash": "470bcd6d78e889af680bc3531d9d27e039f7556eccdfd9a29d85cc65623cdc2c",
+      "createdAt": 1795858580675,
+      "startedAt": 1795858709266,
+      "pausedAt": null,
+      "pausedDurationMs": 1184,
+      "completedAt": null,
+      "hints": {},
+      "solved": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "evidence": {
+        "html": {},
+        "css": {},
+        "js": {}
+      },
+      "record": null
+    },
+    "0be3137d-7ee6-4fd6-aeb6-fb67b220dd3f": {
+      "id": "0be3137d-7ee6-4fd6-aeb6-fb67b220dd3f",
+      "nickname": "F탈출",
+      "tokenHash": "74fc8738298ad60a45eee92684e1bcc2310c0a8452604ab628688c43f4d1c96d",
+      "createdAt": 1795858758429,
+      "startedAt": 1795858768575,
+      "pausedAt": null,
+      "pausedDurationMs": 1526,
+      "completedAt": 1795859065300,
+      "hints": {
+        "html:pc14:1": true,
+        "html:pc17:1": true,
+        "css:desk:1": true,
+        "js:mission2:2": true,
+        "js:mission4:1": true
+      },
+      "solved": {
+        "html": {
+          "pc03": true,
+          "pc08": true,
+          "pc14": true,
+          "pc17": true
+        },
+        "css": {
+          "monitor": true,
+          "board": true,
+          "desk": true,
+          "locker": true
+        },
+        "js": {
+          "mission1": true,
+          "mission2": true,
+          "mission3": true,
+          "mission4": true
+        }
+      },
+      "evidence": {
+        "html": {
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "F탈출",
+            "status": "present"
+          },
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "monitor": {
+            "answer": "173"
+          },
+          "board": {
+            "answer": "ssu2026"
+          },
+          "desk": {
+            "answer": "3591"
+          },
+          "locker": {
+            "answer": "714"
+          }
+        },
+        "js": {
+          "mission1": {
+            "srcs": [
+              "image1.png",
+              "image2.png",
+              "image3.png",
+              "image4.png"
+            ]
+          },
+          "mission2": {
+            "title": "JS Club",
+            "desc": "함께 배우고 함께 만드는 JavaScript 동아리"
+          },
+          "mission3": {
+            "items": [
+              "알고리즘 스터디 - 화요일 18시",
+              "프로젝트 해커톤 - 금요일 19시",
+              "DOM 세미나 - 목요일 17시"
+            ]
+          },
+          "mission4": {
+            "rows": [
+              "김숭실 · 3학년",
+              "홍길동 · 2학년",
+              "이슈아 · 1학년"
+            ]
+          }
+        }
+      },
+      "record": {
+        "playId": "0be3137d-7ee6-4fd6-aeb6-fb67b220dd3f",
+        "nickname": "F탈출",
+        "elapsedSeconds": 295,
+        "hintCount": 5,
+        "completedAt": "2026-11-28T09:44:25.300Z"
+      }
+    },
+    "c76c3772-faa0-48ce-8157-06c7a5256533": {
+      "id": "c76c3772-faa0-48ce-8157-06c7a5256533",
+      "nickname": "A+가자",
+      "tokenHash": "c4dbc6f28b4442e0e077fbf59b513c0f99410f40b0a2c8c6483d4240bb533a84",
+      "createdAt": 1795859296648,
+      "startedAt": 1795859302614,
+      "pausedAt": null,
+      "pausedDurationMs": 1209,
+      "completedAt": 1795859517288,
+      "hints": {
+        "html:pc14:1": true,
+        "css:locker:1": true,
+        "js:mission4:2": true,
+        "js:mission4:1": true
+      },
+      "solved": {
+        "html": {
+          "pc03": true,
+          "pc08": true,
+          "pc14": true,
+          "pc17": true
+        },
+        "css": {
+          "monitor": true,
+          "board": true,
+          "desk": true,
+          "locker": true
+        },
+        "js": {
+          "mission1": true,
+          "mission2": true,
+          "mission3": true,
+          "mission4": true
+        }
+      },
+      "evidence": {
+        "html": {
+          "pc03": {
+            "password": "f12_is_key"
+          },
+          "pc08": {
+            "name": "A+가자",
+            "status": "present"
+          },
+          "pc14": {
+            "items": {
+              "h": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "t": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "m": {
+                "type": "checkbox",
+                "checked": true
+              },
+              "l": {
+                "type": "checkbox",
+                "checked": true
+              }
+            }
+          },
+          "pc17": {
+            "location": "css_classroom"
+          }
+        },
+        "css": {
+          "monitor": {
+            "answer": "173"
+          },
+          "board": {
+            "answer": "ssu2026"
+          },
+          "desk": {
+            "answer": "3591"
+          },
+          "locker": {
+            "answer": "714"
+          }
+        },
+        "js": {
+          "mission1": {
+            "srcs": [
+              "image1.png",
+              "image2.png",
+              "image3.png",
+              "image4.png"
+            ]
+          },
+          "mission2": {
+            "title": "JS Club",
+            "desc": "함께 배우고 함께 만드는 JavaScript 동아리"
+          },
+          "mission3": {
+            "items": [
+              "알고리즘 스터디 - 화요일 18시",
+              "프로젝트 해커톤 - 금요일 19시",
+              "DOM 세미나 - 목요일 17시"
+            ]
+          },
+          "mission4": {
+            "rows": [
+              "김숭실 · 3학년",
+              "홍길동 · 2학년",
+              "이슈아 · 1학년"
+            ]
+          }
+        }
+      },
+      "record": {
+        "playId": "c76c3772-faa0-48ce-8157-06c7a5256533",
+        "nickname": "A+가자",
+        "elapsedSeconds": 213,
+        "hintCount": 4,
+        "completedAt": "2026-11-28T09:51:57.288Z"
+      }
+    }
+  },
+  "rankings": [
+    {
+      "playId": "c76c3772-faa0-48ce-8157-06c7a5256533",
+      "nickname": "A+가자",
+      "elapsedSeconds": 213,
+      "hintCount": 4,
+      "completedAt": "2026-11-28T09:51:57.288Z"
+    },
+    {
+      "playId": "0be3137d-7ee6-4fd6-aeb6-fb67b220dd3f",
+      "nickname": "F탈출",
+      "elapsedSeconds": 295,
+      "hintCount": 5,
+      "completedAt": "2026-11-28T09:44:25.300Z"
+    },
+    {
+      "playId": "80ca1539-2147-4cea-8592-763b5778910f",
+      "nickname": "F학점탈출",
+      "elapsedSeconds": 1082,
+      "hintCount": 1,
+      "completedAt": "2026-11-28T08:48:02.471Z"
+    },
+    {
+      "playId": "c637b333-a0cc-4fcf-8673-d4928ac73e97",
+      "nickname": "A+희망",
+      "elapsedSeconds": 1544,
+      "hintCount": 2,
+      "completedAt": "2026-11-24T04:03:53.390Z"
+    }
+  ]
+}

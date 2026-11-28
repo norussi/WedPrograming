@@ -37,6 +37,7 @@
     request,guard,report,
     mission:(room,mission,proof)=>request('POST','/missions',{room,mission,proof}),
     hint:(room,mission,level=1)=>request('POST','/hints',{room,mission,level}),
+    restartRoom:room=>request('POST','/restart-room',{room}),
     pause:()=>request('POST','/pause'),
     resume:()=>request('POST','/resume'),
   });

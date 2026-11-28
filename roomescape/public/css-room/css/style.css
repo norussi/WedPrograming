@@ -41,9 +41,16 @@ button{font:inherit;cursor:pointer}
 #hint{margin:12px 0 0;padding:10px 12px;border-left:4px solid #f5c64e;border-radius:8px;background:#fff8e6;font-size:14px}
 #msg{color:var(--danger);font-weight:600;min-height:1.2em;margin:10px 0 0}
 /* 엔딩 */
-#end{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1b2430b3;backdrop-filter:blur(3px)}
-.end-card{width:min(420px,92vw);padding:32px;border-radius:18px;background:#fff;text-align:center;box-shadow:0 24px 60px #0006}
-.end-mark{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;font-size:28px}
-.end-card h1{margin:14px 0 6px;font-size:24px}
-.end-card p{color:var(--text)}
+#end{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#1b2430b3;backdrop-filter:blur(3px)}
+.end-card{width:min(520px,92vw);max-height:90vh;overflow:auto;padding:28px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;box-shadow:0 24px 60px #0006}
+.end-card h2{margin:0 0 12px;color:var(--ink);font-size:1.35rem;font-weight:800;letter-spacing:-.04em}
+.grade{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:850;letter-spacing:-.05em;line-height:1.1;margin:10px 0 14px}
+.grade .f{color:var(--danger)}.grade .arr{color:#9ca9b2;font-weight:400;font-size:.6em;margin:0 10px;vertical-align:middle}.grade .p{color:#23796e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#f0f3f6;border-radius:6px;padding:12px 0;margin-bottom:12px}
+.stats>div{display:flex;flex-direction:column;gap:2px;font-size:.74rem;color:var(--muted);border-right:1px solid #d4dfe7}
+.stats>div:last-child{border-right:0}.stats b{font-size:.98rem;color:var(--ink)}
+.prof{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#eef6f6;border-radius:6px;text-align:left}
+.prof small{font-size:.7rem;color:#718592}.prof p{font-size:.84rem;line-height:1.6;margin:0;color:var(--ink)}
+.linkbtn{display:block;margin:12px auto 0;border:0;background:transparent;color:var(--muted);font-size:.8rem;text-decoration:underline}
+.primary-button.block{display:block;width:100%;margin-top:14px}
 @media (max-width:780px){#hud{flex-wrap:wrap;gap:12px}.brand-name{font-size:18px}}
